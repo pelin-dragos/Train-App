@@ -1,14 +1,16 @@
 project:
-  name: "replace-with-project-name"
-  type: "backend-api" # web-app | mobile-app | desktop-app | backend-api | fullstack-saas
-  phase: "mvp" # mvp | growth | scale
+  name: "Fitness-Trainer-App"
+  type: "fullstack-saas"  # web-app | mobile-app | desktop-app | backend-api | fullstack-saas
+  phase: "mvp"  # mvp | growth | scale
 
 stack:
-  frontend: "n/a"
+  frontend_web: "nextjs + typescript + tailwind"
+  frontend_mobile: "flutter"
   backend: "fastapi"
   database: "postgresql"
   cache: "redis"
-  queue: "celery"
+  realtime: "fastapi-websockets"
+  payments: "stripe"
 
 quality:
   coverage_minimum_percent: 70
@@ -39,6 +41,6 @@ operations:
     alerts: true
 
 constraints:
-  budget_notes: ""
+  budget_notes: "Self-funded solo dev"
   deadline_notes: ""
-  legal_notes: ""
+  legal_notes: "GDPR compliance needed for client PII data"

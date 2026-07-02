@@ -1,0 +1,29 @@
+# UI/UX obligatoriu pentru implementare (produs școală + fleet)
+
+Aceste reguli se aplică **tuturor** sesiunilor de implementare care ating interfață utilizator, mesaje user-facing, sau API-uri consumate de oameni/agenti (nu doar cod „intern”).
+
+## Înainte de a scrie cod UI sau flux user-facing
+
+1. **Identifică sistemul** (`SCH-XX` sau `FLT-XX`) din `project-docs/applications/*/SYSTEMS.md`.
+2. **Citește maparea feature → ecrane** (primul val):
+   - Școală: `project-docs/applications/school/specs/PRIM-VAL-FEATURE-UI-MAP.md`
+   - Fleet: `project-docs/applications/fleet/specs/PRIM-VAL-FEATURE-UI-MAP.md`
+3. **Citește UX Brief-ul** sistemului:
+   - Școală: `project-docs/applications/school/ux/SCH-XX-ux-brief.md` (dacă lipsește, întreabă utilizatorul sau creează brief minim înainte de a „inventa” UI).
+   - Fleet: `project-docs/applications/fleet/ux/FLT-XX-ux-brief.md`.
+4. **Citește** `project-docs/applications/UX_WORKFLOW.md` (Ready Gate, felie UX-uri în spec).
+
+## La implementarea unei feature
+
+- Respectă **stările** din brief: gol, încărcare, succes, eroare validare, eroare server, acces interzis.
+- **Limba UI** pentru școală (public + admin): **română** (`ro-RO`), ton instituțional, clar; fără jargon IT pentru secretariat/public când e evitabil.
+- **Nu expune** stack trace, path-uri server sau detalii interne utilizatorilor ne-tehnici.
+- Pentru sisteme **`api-only`**: răspunsuri JSON previzibile, coduri HTTP corecte, mesaje de eroare aliniate scurtei din UX Brief (fără PII).
+
+## Dacă nu există încă spec de feature (`specs/`)
+
+- Înainte de o schimbare mare UI: propune sau adaugă în `project-docs/applications/<app>/specs/` o **felie UX** (ecrane, stări, copy) care face trimitere la UX Brief — conform seed (Stage 3 / Ready Gate). Nu ocoleai acest pas prin „implementare directă” fără criterii.
+
+## Unde nu scrii cod
+
+- Regulile de layout docs rămân: cod doar în `app/`; documentație produs în `project-docs/`; `seed/` doar la cerere explicită pentru evoluția seed-ului.

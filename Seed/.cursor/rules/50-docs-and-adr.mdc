@@ -1,0 +1,16 @@
+---
+description: Documentație, ADR, trasee către reguli agent
+alwaysApply: false
+---
+
+# Documentation and ADR Rules
+
+- **Pre-implementare (discuție + doc + siguranță):** **`14-pre-implementation-alignment.mdc`** (`alwaysApply: true`) — înainte de cod pe sistem/feature; aliniază cu utilizatorul și Ready Gate.
+- **Ordinea de implementare (dependențe):** **`15-delivery-build-order.mdc`** (`alwaysApply: true`) — `BUILD_ORDER.md` + `FEATURES.md`; excepții explicite.
+- **Agent (AI) — obligații mereu:** **`05-agent-obligations-always.mdc`** (`alwaysApply: true`) — seed lifecycle, UI/UX sistem/feature, documentare după felii.
+- UI/UX detaliu implementare: **`52-ui-ux-product.mdc`** + `project-docs/applications/UX_WORKFLOW.md`.
+- Keep README and setup instructions up to date.
+- Document public APIs with request/response examples.
+- Use ADRs for major technical decisions and trade-offs.
+- Document operational runbooks for incidents and recovery.
+- Remove dead documentation when code paths are removed.

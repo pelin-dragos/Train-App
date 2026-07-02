@@ -1,0 +1,34 @@
+---
+description: Implementare features/sisteme doar în ordinea dependențelor (BUILD_ORDER, FEATURES); fără „salt” peste premise tehnice.
+alwaysApply: true
+---
+
+# Ordinea de livrare — dependențe logice (școală + Fleet)
+
+**Scop:** nu implementăm **încremenitor** un feature sau un **sistem întreg** care **necesită** un alt feature/sistem încă nefăcut, fără acord explicit documentat.
+
+## Înainte de cod pe un feature nou
+
+**Prerequisite:** poarta **`14-pre-implementation-alignment.mdc`** (discuție, documentare Ready Gate, siguranță).
+
+1. Identifică aplicația: `school` → `project-docs/applications/school/` sau `fleet` → `…/fleet/`.
+2. Citește **`BUILD_ORDER.md`** (ordinea de fază / pași executabili, inclusiv primul val).
+3. Citește **`FEATURES.md`** — coloana / notele de **dependențe** și secțiunea **„Primul val”** (dacă e în scope).
+4. Pentru **contracte** școală↔Fleet: `project-docs/contracts/` — nu deschide integrarea agentului înainte ca milestone-ul din contract să fie îndeplinit în `BUILD_ORDER` (ex. heartbeat Fleet înainte de F-SCH-021+).
+
+## Ce face agentul
+
+- **Implementează** următorul feature din **lanțul de dependențe** aliniat cu `BUILD_ORDER.md`, sau corecțiile agreate în `project-docs/state/NEXT_ACTIONS.md`.
+- Dacă utilizatorul cere explicit un feature **în afara ordinii**:
+  - **Preferă:** propune ordinea corectă și implementează mai întâi dependența minimă (sau mock **înghețat** în spec + contract).
+  - **Dacă rămâne out-of-order:** cere confirmare și lasă **o propoziție de raționament** în spec sau `project-docs/state/` (de ce e excepție, ce risc de throw-away).
+
+## După ce un feature e livrat
+
+- Actualizează starea în **`FEATURES.md`** (`done` / `in_progress`) și, la final verificabil, **`specs/implemented/<batch>/F-*.md`** (vezi `specs/BATCHES.md` școală) conform **`05-agent-obligations-always.mdc`**.
+
+## Anti-pattern-uri
+
+- ❌ CRUD sau UI „pe tot modulul” înainte de **auth/RBAC** acolo unde `BUILD_ORDER` cere fundația.
+- ❌ Generator static / listă publică înainte de **modele + draft/publicat** agreate în ordine.
+- ❌ Comenzi/heartbeat școală înainte de **API Fleet** din primul val, fără mock contract verificat.

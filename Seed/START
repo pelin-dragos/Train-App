@@ -1,0 +1,38 @@
+# START - First Instructions After Copy
+
+Use this file first, immediately after copying seed files into a new project workspace.
+
+## 1) Workspace setup (manual, no automation script)
+
+Create these folders manually in your new workspace root:
+- `.cursor/` (rules in root)
+- `seed/` (guidance files)
+- `app/` (source code only)
+- `project-docs/` (project documentation only)
+
+Then copy files:
+- copy seed package docs/templates/playbooks into `seed/`
+- copy or generate project code only in `app/`
+- keep project-specific docs only in `project-docs/`
+
+## 2) Do I need to copy `.cursor` manually?
+
+- **Yes**. Copy `.cursor` manually in workspace root.
+
+## 3) First chat message (exact text)
+
+`Lucrezi in workspace split. Citeste seed/docs/ai/CHAT_BOOTSTRAP_PROMPT.md si urmeaza toate regulile din seed/. Scrie cod doar in app/. Scrie documentatie si stare doar in project-docs/. Nu modifica seed/ decat daca iti cer explicit pentru evolutia seed-ului.`
+
+## 4) Mandatory execution order
+
+1. AI asks: "Ce proiect vrei sa construim?"
+2. Brainstorm and clarify scope/constraints
+3. AI proposes exactly 3 stack options
+4. You choose one option
+5. Only then start implementation flow
+
+## 5) Important boundaries
+
+- `seed/` = guidance only
+- `app/` = code only
+- `project-docs/` = project docs and state only

@@ -1,0 +1,62 @@
+---
+description: Poartă obligatorie — spec detaliat în project-docs + prezentare în chat; implementare în app/ doar după aprobare explicită a utilizatorului.
+alwaysApply: true
+---
+
+# Poartă spec + aprobare utilizator (înainte de implementare)
+
+**Scop:** pentru orice **felie nouă** (feature/sistem) care impune **cod aplicativ**, agentul **nu** modifică `app/**` până nu există un **spec complet** în `project-docs/` și utilizatorul **nu** aprobă explicit continuarea în chat.
+
+Complementează **`14-pre-implementation-alignment.mdc`**, **`15-delivery-build-order.mdc`** și **`05-agent-obligations-always.mdc`**. În caz de conflict pe „când începe codul”, **prevalează această regulă** (aprobare explicită).
+
+## Interpretare solicitări utilizator (implicit)
+
+- Formulări de tip **„hai să facem [tichet/F-XXX]”**, **„începem cu [feature]”**, **„treci la [ID]”**, **„creează specul”** înseamnă **în mod implicit doar pasul de documentație**: spec detaliat în `project-docs/` + rezumat în chat + **STOP** — **fără** implementare în `app/**` în aceeași tură.
+- **Implementarea** începe **doar** după mesaj explicit separat de tip: *„aprobă / implementează / continuă cu codul / ok, mergi / go”* sau formulare echivalente fără ambiguitate.
+- Dacă utilizatorul spune **în același mesaj** clar două faze (ex. *„scrie specul și apoi implementează direct”*): permis **o singură tură în două faze** — mai întâi spec pe disc + rezumat, **apoi** cod (fără oprire artificială între ele).
+- Dacă există ambiguitate (ex. referință la un ID fără „implementează”), agentul livrează **spec + întrebări deschise** și cere confirmarea explicită înainte de cod.
+
+## La ce se aplică
+
+- **Da:** orice schimbare nouă în **`app/**`** legată de un feature/system din `FEATURES.md` / `BUILD_ORDER.md` (școală, Fleet, etc.).
+- **Nu:** doar documentație în `project-docs/`; typo/formatări; corecții minime într-un fișier dacă utilizatorul cere explicit doar atât; **fix urgent securitate/producție** — implementare minimală + imediat spec scurt sau notă în `CHANGELOG_WORKING.md` (excepție documentată).
+
+## Ce face agentul (ordine strictă)
+
+1. **Identifică** aplicația și feature-ul (`school` / `fleet`), citește dependențele din `BUILD_ORDER.md` + `FEATURES.md` + contracte dacă e cazul.
+2. **Scrie sau actualizează** spec-ul în calea corectă:
+   - școală: `project-docs/applications/school/specs/<batch>/F-SCH-NNN.md` (vezi `specs/BATCHES.md`);
+   - fleet: `project-docs/applications/fleet/specs/<batch>/F-FLT-NNN.md` (vezi `specs/BATCHES.md`).
+3. **Specul trebuie să fie „bine pus la punct”** — nu un rezumat de 5 rânduri. Minim, să acopere clar:
+   - **Identitate:** ID feature, sistem(e), link la `FEATURES` / fișier implemented țintă.
+   - **Scope:** ce intră în felie, ce **nu** intră (out of scope explicit).
+   - **Dependențe** și premize (DB, auth, contracte HTTP).
+   - **Model date / contract API:** câmpuri, tipuri, coduri HTTP, exemple request/response unde e relevant.
+   - **Securitate:** authz, date sensibile, ce nu se expune public.
+   - **UX** (dacă există UI): stări, mesaje, hartă UX brief unde e cazul (`52-ui-ux-product.mdc`).
+   - **Acceptare:** criterii testabile (inclusiv regresii minime).
+   - **Fișiere/zone atinse** estimate (paths sau module).
+   Aliniază structura cu **`seed/TEMPLATES/feature-spec-template.md`** unde e posibil.
+4. **În chat:** prezintă utilizatorului:
+   - **rezumat scurt** (ce se livrează);
+   - **calea fișierului spec** (click-friendly);
+   - **întrebări deschise** dacă ceva rămâne nedecis;
+   - formulare clară: că **aștepți aprobarea** înainte de cod.
+5. **Oprește-te.** **Nu** deschide implementarea în `app/**` (inclusiv migrații, rute, teste noi acolo) până când utilizatorul răspunde cu **aprobare explicită** (ex.: „aprobă”, „implementează”, „continuă”, „ok, mergi”, „go”).
+
+## Aprobare = explicită
+
+- Formulări ambigue („Hmm”, „We’ll see”) **nu** sunt suficiente; agentul poate cere o confirmare scurtă: „Confirmi că pot începe implementarea în `app/`?”
+- Dacă utilizatorul cere **în același mesaj** și spec și implementare: totuși, **mai întâi** livrează specul detaliat (sau actualizarea lui) **în aceeași tură**, prezintă-l; dacă mesajul conține și „implementează după ce pui specul” / echivalent, poți trece la cod **după** ce specul e scris și rezumat în chat (o singură tură cu două faze e acceptabilă: spec pe disc + rezumat, apoi cod).
+
+## Excepție „sari poarta”
+
+Dacă utilizatorul insistă **explicit**: „sari peste spec / aprobare, implementează direct”:
+
+- Răspunde **o dată** scurt de ce poarta există (risc de throw-away, nealiniere).
+- Cere **o singură** confirmare pe riscuri.
+- Dacă confirmă din nou să sari: aplici **`14-pre-implementation-alignment.mdc`** (rezumat risc + minim documentat post-factum).
+
+## După implementare
+
+- Respectă în continuare **`05-agent-obligations-always.mdc`**: `implemented/`, `FEATURES.md`, `CHANGELOG_WORKING.md`, `NEXT_ACTIONS.md` unde e cazul.

@@ -1,6 +1,29 @@
+---
+description: Observabilitate — loguri, metrici, alarme. Obligatoriu pentru endpoint-uri critice și fluxuri financiare.
+alwaysApply: true
+---
+
 # Observability Rules
 
-- Add structured logs with correlation IDs for critical flows.
-- Define metrics for throughput, errors, and latency.
-- Add or update alerts for production-impacting behavior changes.
-- Never log secrets or sensitive personal data.
+## Logging
+- Structured JSON logs (not plain text).
+- Include: `timestamp`, `level`, `request_id`, `user_id`, `action`, `duration_ms`.
+- Log levels:
+  - `ERROR`: unhandled exception, security event, external service failure
+  - `WARN`: validation failure, rate limit hit, degraded but working
+  - `INFO`: significant state change (user created, booking made)
+  - `DEBUG`: development only — disable in production
+- NEVER log: passwords, tokens, secrets, PII.
+
+## Metrics
+- Track for critical flows: request count, latency p50/p95/p99, error rate.
+- Business metrics: active users, bookings, revenue (separate from technical metrics).
+
+## Alerts
+- Pager-level: 5xx rate > 1%, auth failure spike, payment failure.
+- Ticket-level: p99 latency > 2s, error rate > 5%, disk > 80%.
+
+## Tracing
+- Pass `request_id` or `trace_id` through all service calls.
+- Include in all log messages and error responses.
+- Useful for debugging distributed flows.

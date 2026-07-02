@@ -1,6 +1,28 @@
+---
+description: Reguli de migrare a bazei de date — backward compatibility, rollback, indexare, naming.
+alwaysApply: true
+---
+
 # Migration Rules
 
-- Every schema change requires reviewed migration artifacts.
-- Destructive changes require backup and rollback strategy.
-- Prefer phased migrations for production safety.
-- Validate data integrity after migrations.
+## Every Migration Must Have
+- **Upgrade** (create/alter/drop)
+- **Downgrade** (reversible)
+- **Backward compatible** — old code works while migration runs
+- **Tested** against a copy of production data or representative sample
+
+## Naming
+Pattern: `YYYY_MM_DD_HHMM_short_description.<ext>`
+Example: `2026_07_02_1230_add_train_routes.py`
+
+## Rules
+- Never drop a column in the same release that removes it from code — 2-phase: (1) stop writing, (2) drop later.
+- Add columns as nullable or with a default value.
+- Indexes: add for foreign keys and frequent query filters.
+- Large tables: use `CONCURRENTLY` for index creation in PostgreSQL.
+- Run `EXPLAIN ANALYZE` on queries before/after migration for performance regression check.
+
+## Rollback
+- Each migration file must have a working downgrade.
+- Test downgrade on staging before production.
+- If downgrade is impossible (data loss): document why and have a data-restore plan.

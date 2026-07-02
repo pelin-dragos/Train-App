@@ -1,0 +1,95 @@
+---
+description: Design System — reguli complete pentru UI/UX, componente, stări, user flows, a11y. Citește înainte de orice feature UI.
+alwaysApply: true
+---
+
+# UI/UX Design System — Comprehensive Rules
+
+## 1. Design-First: Always
+Before coding ANY UI:
+1. **Design Brief** in chat (wireframe text description)
+2. **User approval** (explicit "go ahead")
+3. **Document** design in `project-docs/features/<ID>/DESIGN.md`
+4. **Code**
+
+## 2. ALL UI States (Never Skip)
+Every component/screen MUST handle these states:
+
+| State | What user sees | What code does |
+|-------|---------------|----------------|
+| **Loading** | Skeleton / spinner / shimmer | Fetch data, show progress |
+| **Empty** | "No items yet. Create one?" message | Show CTA button |
+| **Success** | Data/content rendered | Normal display |
+| **Error** | "Something went wrong" + retry button | Log error, show user message |
+| **Edge case** | Tailored message | Handle boundary (no network, 0 results, max length) |
+| **Partial/Offline** | Stale data + "Results may be outdated" | Show cached + indicator |
+
+### Implementation rule:
+- Create a `<Component>State` type/enum or use a `status` field.
+- Switch render based on state — NEVER render unconditionally and hide with CSS.
+
+## 3. User Flow Patterns
+
+Every screen must answer:
+- **How did the user get here?** (navigation source)
+- **What can the user do here?** (primary action)
+- **Where can the user go next?** (navigation targets)
+- **What happens on error?** (fallback)
+
+Document as:
+```
+Screen: Train Search
+Entry: Home screen → Search button
+Actions: 
+  - Enter station name (autocomplete)
+  - Select date
+  - Tap "Search"
+Exits: 
+  - Results screen on success
+  - Back to Home on cancel
+Errors:
+  - No results: "No trains found for this route. Try different dates."
+  - Network: "Connection error. Check your internet and try again."
+```
+
+## 4. Accessibility (a11y) Minimum
+- All buttons have accessible labels (`aria-label` / `accessibilityLabel`)
+- Keyboard navigable (Tab order, Enter/Space to activate)
+- Color contrast ≥ 4.5:1 for normal text, ≥ 3:1 for large text
+- Touch targets ≥ 44x44px (mobile) or ≥ 24x24px (desktop)
+- Error messages associated with inputs (`aria-describedby`)
+
+## 5. Responsive Design
+```
+Mobile (< 768px):   Single column, bottom navigation
+Tablet (768-1024px): 2-column, side navigation
+Desktop (> 1024px):  Multi-column, full sidebar
+```
+
+## 6. Copy & Language
+- Use the project's primary language (Romanian for Train App).
+- Clear, concise, action-oriented.
+- Error messages: what happened + what user can do about it.
+- Buttons: verb-based ("Search", "Book", "Cancel") not noun-based ("Submit").
+
+## 7. Navigation Patterns
+- **Stack navigation** for drill-down (Home → Search → Results → Detail)
+- **Tab navigation** for top-level sections (Search, Tickets, Profile)
+- **Modal** for quick actions (filter, confirmation)
+- **Bottom sheet** for contextual options
+
+## 8. Visual Consistency
+- Use `docs/design/DESIGN_SYSTEM.md` for colors, typography, spacing
+- Use `docs/design/COMPONENT_STATES.md` for component-level state patterns
+- Every UI element must be part of the design system — no ad-hoc styling
+
+## 9. API Design for UI
+- Every list endpoint returns: `{ data: [...], total: N, page: N, has_more: bool }`
+- Every mutation returns the updated entity.
+- Error responses: `{ error: { code: "string", message: "human readable", details?: {} } }`
+- Support cursor or offset pagination (documented in spec).
+
+## 10. UI Testing
+- Component tests for each state (loading renders, empty renders, error renders).
+- Integration tests for user flows (fill form → submit → see result).
+- No UI-only auth checks (auth on server side).

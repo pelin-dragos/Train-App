@@ -1,34 +1,28 @@
 ---
-description: Implementare features/sisteme doar în ordinea dependențelor (BUILD_ORDER, FEATURES); fără „salt” peste premise tehnice.
+description: Ordinea de livrare bazată pe dependențe. Nu implementa feature-uri înaintea premiselor lor. BUILD_ORDER este autoritatea.
 alwaysApply: true
 ---
 
-# Ordinea de livrare — dependențe logice (școală + Fleet)
+# Delivery Build Order
 
-**Scop:** nu implementăm **încremenitor** un feature sau un **sistem întreg** care **necesită** un alt feature/sistem încă nefăcut, fără acord explicit documentat.
+## Rule
+Implement features ONLY in the order specified by `docs/planning/BUILD_ORDER.md`.
 
-## Înainte de cod pe un feature nou
+## Protocol
+1. At session start, read `docs/planning/BUILD_ORDER.md`.
+2. Read `docs/state/NEXT_ACTIONS.md` — current action.
+3. Identify dependencies for current action.
+4. If a dependency is NOT done:
+   - Propose implementing dependency first, OR
+   - Agree on a documented mock/skip with user.
+5. NEVER skip dependencies without explicit user consent and documentation in `DECISION_LOG.md`.
 
-**Prerequisite:** poarta **`14-pre-implementation-alignment.mdc`** (discuție, documentare Ready Gate, siguranță).
+## After Delivery
+- Mark feature as `done` in `FEATURE.md` and `TICKET_INDEX.md`.
+- Update `BUILD_ORDER.md` progress column.
+- Promote next action in `NEXT_ACTIONS.md`.
 
-1. Identifică aplicația: `school` → `project-docs/applications/school/` sau `fleet` → `…/fleet/`.
-2. Citește **`BUILD_ORDER.md`** (ordinea de fază / pași executabili, inclusiv primul val).
-3. Citește **`FEATURES.md`** — coloana / notele de **dependențe** și secțiunea **„Primul val”** (dacă e în scope).
-4. Pentru **contracte** școală↔Fleet: `project-docs/contracts/` — nu deschide integrarea agentului înainte ca milestone-ul din contract să fie îndeplinit în `BUILD_ORDER` (ex. heartbeat Fleet înainte de F-SCH-021+).
-
-## Ce face agentul
-
-- **Implementează** următorul feature din **lanțul de dependențe** aliniat cu `BUILD_ORDER.md`, sau corecțiile agreate în `project-docs/state/NEXT_ACTIONS.md`.
-- Dacă utilizatorul cere explicit un feature **în afara ordinii**:
-  - **Preferă:** propune ordinea corectă și implementează mai întâi dependența minimă (sau mock **înghețat** în spec + contract).
-  - **Dacă rămâne out-of-order:** cere confirmare și lasă **o propoziție de raționament** în spec sau `project-docs/state/` (de ce e excepție, ce risc de throw-away).
-
-## După ce un feature e livrat
-
-- Actualizează starea în **`FEATURES.md`** (`done` / `in_progress`) și, la final verificabil, **`specs/implemented/<batch>/F-*.md`** (vezi `specs/BATCHES.md` școală) conform **`05-agent-obligations-always.mdc`**.
-
-## Anti-pattern-uri
-
-- ❌ CRUD sau UI „pe tot modulul” înainte de **auth/RBAC** acolo unde `BUILD_ORDER` cere fundația.
-- ❌ Generator static / listă publică înainte de **modele + draft/publicat** agreate în ordine.
-- ❌ Comenzi/heartbeat școală înainte de **API Fleet** din primul val, fără mock contract verificat.
+## Anti-Patterns
+- ❌ Implementing UI auth pages before auth API exists.
+- ❌ Building list screens before CRUD endpoints.
+- ❌ Adding DB tables without migration policy applied.

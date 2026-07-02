@@ -1,48 +1,41 @@
 ---
-description: Înainte de cod — aliniere cu utilizatorul, spec/documentație Ready Gate, dependențe și siguranță (fără implementare „în orb”).
+description: Pre-implementation gate — aliniere cu utilizatorul, Ready Gate, riscuri. Nu începe cod înainte.
 alwaysApply: true
 ---
 
-# Poartă pre-implementare — discuție, documentare, siguranță
+# Pre-Implementation Alignment
 
-**Scop:** nu începem **implementare în cod** pentru un **sistem nou** sau **feature** (felie verticală) până nu sunt acoperite alinierea cu utilizatorul, documentația de intrare și verificările de mai jos. Complementează **`11-spec-user-approval-gate.mdc`** (spec detaliat + aprobare explicită înainte de `app/**`), **`15-delivery-build-order.mdc`** (ordinea dependențelor) și **`05-agent-obligations-always.mdc`** (Ready Gate seed / UX / post-felie).
+**Purpose:** Prevent wasted work. Before ANY code in `app/`:
 
-## 1) Discuție și înțelegere comună (utilizator + agent)
+## 1. Context Summary (agent → user)
+Present in 2-6 bullets:
+- What is being delivered
+- What is NOT in scope (explicit)
+- What risks/regressions are expected
+- Open questions
 
-Înainte de a scrie/modifica cod aplicativ (`app/**`) pentru scope nou:
+## 2. Ready Check
+Validate against `docs/governance/DEFINITION_OF_READY.md`:
+- [ ] Goal explicit and measurable
+- [ ] In/out scope documented
+- [ ] Acceptance criteria testable
+- [ ] Dependencies identified
+- [ ] Security impact classified
+- [ ] Data/API impact documented
 
-- **Agentul** rezumă în **2–6 puncte**: ce se livrează, ce **nu** intră în felie, ce riscuri/regresii posibile.
-- **Agentul** pune **întrebări deschise** unde spec-ul sau UX-ul lasă loc de interpretare (nu presupune tacit).
-- **Nu trece la implementare** până utilizatorul nu confirmă direcția sau nu acceptă explicit o excepție („implementăm minimal X fără Y”).
+If NOT ready → ask user for missing items.
 
-*Dacă utilizatorul spune explicit „sari peste discuție, implementează”: agentul răspunde scurt **de ce** poarta există, oferă rezumat + o singură rundă de confirmare pe riscuri; abia apoi continuă.*
+## 3. Dependencies Check
+- Read `docs/state/NEXT_ACTIONS.md` — is this the right next action?
+- Read `BLUEPRINTS/<type>/README.md` — does this follow the blueprint structure?
+- If dependencies are missing → propose order, don't hack around them.
 
-## 2) Documentare „cum trebuie” înainte de cod
+## 4. Safety Assessment
+Agent must note:
+- What existing files/routes/DB tables will be touched
+- Migration backward compatibility
+- Test coverage for affected areas
 
-- Există (sau se **creează împreună** în aceeași sesiune) artefactul de intrare în **`project-docs/`**:
-  - feature: `project-docs/applications/<school|fleet>/specs/<batch>/F-XXX-NNN.md` (școală: lotul curent din `specs/BATCHES.md`; fleet: până la analog, poate rămâne plat sub `specs/`) respectând **`seed/TEMPLATES/feature-spec-template.md`** ca structură minimă;
-  - decizii majore: ADR în `project-docs/DECISIONS/` când e cazul.
-- Starea în **`FEATURES.md`** reflectă realitatea: minim **`ready`** înainte de prima linie de cod pe feature; `planned` → mai întâi completăm spec + confirmare.
-- **UX:** pentru orice UI, `ux/SCH-*` / `ux/FLT-*` + mapare în `specs/PRIM-VAL-FEATURE-UI-MAP.md` unde se aplică (vezi **`52-ui-ux-product.mdc`**).
-
-## 3) Dependențe și „poate fi implementat acum”
-
-- Verificare obligatorie: **`BUILD_ORDER.md`**, **`FEATURES.md`**, contracte în **`project-docs/contracts/`** dacă e integrare — conform **`15-delivery-build-order.mdc`**.
-- Dacă o dependență lipsește: **nu** compensa cu hack fără acord; propune ordinea corectă sau mock **documentat** în spec.
-
-## 4) Siguranță și „nu strica ce merge”
-
-Înainte de cod, agentul menționează explicit (chiar și în 3–5 rânduri în chat sau în spec):
-
-- **Ce zone existente atinge** (fișiere, rute, DB, auth).
-- **Migrații / date**: compatibilitate înapoi (backward), rollback gândit.
-- **Teste**: ce trebuie rulate/adăugate ca dovadă că nu s-a regresat (minim: testele existente pentru modulul atins + teste noi pentru felie).
-
-## 5) Excepții (restrânse)
-
-- **Doar doc-only**, typo README, formatare — fără poartă.
-- **Fix urgent** (securitate / producție down): implementare minimală + imediat după: spec scurt sau notă în `CHANGELOG_WORKING.md` + actualizare `FEATURES`/ADR dacă schimbă comportamentul.
-
-## 6) Legătură cu seed
-
-Alinează cu **`seed/docs/process/MASTER_LIFECYCLE.md` Stage 3** și **`seed/GOVERNANCE/DEFINITION_OF_READY.md`**: această regulă face **explicită** în workflow-ul Cursor cerința de **discuție + document + confirmare** înainte de Stage 4.
+## 5. Exceptions (limited)
+- Bug fix with no scope change → skip ready check, still update state files.
+- Security hotfix → minimal code, document post-factum.

@@ -4,37 +4,42 @@ This is the first file both humans and AI agents should read.
 
 ## Mission
 
-Create production-ready software projects with consistent standards, security controls, and delivery discipline.
+Create production-ready software projects with consistent standards, security controls,
+delivery discipline, and a **design-first approach** covering UI/UX, testing, error handling,
+debugging, and performance.
 
 ## First Steps
 
-1. In chat, user says only: "Citeste `docs/ai/CHAT_BOOTSTRAP_PROMPT.md`".
-2. AI asks first: "Ce proiect vrei sa construim?" and waits.
-3. AI runs brainstorm using `docs/planning/DISCOVERY_QUESTIONS.md`.
-4. AI proposes exactly 3 stack options using:
+1. User says: "Citeste `docs/ai/CHAT_BOOTSTRAP_PROMPT.md`"
+2. AI reads:
+   - `.cursor/rules/00-core-principles.mdc`
+   - `.cursor/rules/05-agent-obligations-always.mdc`
+   - `.cursor/rules/11-design-before-code.mdc`
+   - `docs/core/AI_EXECUTION_CONTRACT.md`
+   - `docs/process/SOLO_AI_MODE.md` (for solo devs)
+3. AI asks: "Ce proiect vrei sa construim?"
+4. Brainstorm using `docs/planning/DISCOVERY_QUESTIONS.md`
+5. AI proposes exactly 3 stack options using:
    - `docs/architecture/TECH_STACK_CATALOG.md`
    - `docs/architecture/TECH_DECISION_MATRIX.md`
-5. User selects one option.
-6. Create workspace layout manually (`seed/`, `app/`, `project-docs/`) and place `.cursor/` in workspace root.
-7. Fill `seed/docs/planning/PROJECT_PROFILE.yaml` with selected stack and project-specific decisions.
-8. Confirm project type (`web-app`, `mobile-app`, `desktop-app`, `backend-api`, `fullstack-saas`).
-9. Initialize state files in `project-docs/state/` before coding.
-10. Generate code skeleton in `app/` using `scripts/init-project.ps1` or manually copy from `BLUEPRINTS/*/skeleton`.
-11. Enforce rules from `.cursor/rules/` and read `seed/docs/core/AI_EXECUTION_CONTRACT.md`.
-12. Follow contract and migration workflow in `seed/docs/process/API_CONTRACT_WORKFLOW.md` and `seed/docs/standards/MIGRATION_POLICY.md`.
-13. Define each feature using `seed/docs/standards/FEATURE_DEFINITION_STANDARD.md` and `seed/TEMPLATES/feature-spec-template.md`.
-14. Follow documentation rules in `seed/docs/standards/DOCUMENTATION_STANDARD.md`.
-15. Follow testing strategy from `seed/docs/testing/TEST_STRATEGY.md` and `seed/docs/testing/MINIMUM_TEST_SET.md`.
-16. Apply observability and release standards from `seed/docs/operations/*` and `seed/docs/release/*`.
-17. Follow `seed/PLAYBOOKS/01-project-bootstrap.md`, `seed/docs/planning/TASK_GENERATION_PLAYBOOK.md`, and `seed/docs/process/SOLO_LINEAR_WORKFLOW.md`.
-18. Enforce handoff with `seed/docs/process/SESSION_HANDOFF_PROTOCOL.md`.
-19. Track risks in `project-docs/operations/` and enforce `seed/docs/standards/QUALITY_GATES.md`.
-20. Follow virtual department model in `seed/docs/team/DEPARTMENTS_VIRTUAL.md` and RACI in `seed/docs/team/RACI_SOLO_AI.md`.
-21. Run seed health checks with `scripts/validate-seed.ps1` and `seed/docs/audit/SEED_AUDIT_CHECKLIST.md` after major updates.
+6. User selects one option
+7. Create workspace layout manually (`seed/`, `app/`, `project-docs/`)
+8. Fill `docs/planning/PROJECT_PROFILE.yaml`
+9. Select the correct blueprint from `BLUEPRINTS/`
+10. For UI features: follow `docs/design/DESIGN_WORKFLOW.md` (wireframe → approve → code)
+11. Initialize state files before coding
+12. Follow `docs/process/SOLO_LINEAR_WORKFLOW.md` or `docs/process/SOLO_AI_MODE.md`
+13. Use `docs/testing/TESTING_PRACTICES.md` for practical testing guidance
+14. Apply `docs/operations/ERROR_HANDLING.md` for structured error handling
+15. Track performance with `docs/operations/PERFORMANCE.md`
+16. Debug systematically with `docs/operations/DEBUGGING.md`
 
 ## Non-Negotiables
 
 - Security first and fail secure
+- Design-first: wireframe before UI code
+- All 6 UI states for every component
 - Explicit, testable architecture decisions
+- Quality gates before merge
+- State files updated after every ticket
 - No sensitive data in code or logs
-- Quality gates before merge and release

@@ -1,6 +1,64 @@
+---
+description: Contracte API — design rules, status codes, versioning, pagination, idempotency.
+alwaysApply: true
+---
+
 # API Contract Rules
 
-- Define or update API contracts before handler implementation.
-- Keep request/response and error code shape stable and explicit.
-- Document breaking changes and provide migration notes.
-- Add contract-focused tests for modified endpoints.
+## Design Principles
+- RESTful resource naming: `/resources`, `/resources/:id`, `/resources/:id/subresources`
+- Use HTTP methods correctly: GET (read), POST (create), PUT (full update), PATCH (partial), DELETE (remove)
+- Version via URL prefix: `/api/v1/...`
+
+## Request/Response Shape
+```json
+// Success
+GET /api/v1/trains
+{ "data": [...], "total": 42, "page": 1, "per_page": 20, "has_more": true }
+
+// Single resource
+GET /api/v1/trains/:id
+{ "data": { "id": "...", ... } }
+
+// Error
+POST /api/v1/trains
+{ "error": { "code": "validation_error", "message": "Departure time is required", "details": { "field": "departure_time" } } }
+
+// Mutation response
+POST /api/v1/trains
+201
+{ "data": { "id": "new-id", ... }, "message": "Train created" }
+```
+
+## Status Codes
+| Code | When |
+|------|------|
+| 200 | GET, PUT, PATCH success |
+| 201 | POST (resource created) |
+| 204 | DELETE success (no body) |
+| 400 | Validation error |
+| 401 | Missing/invalid auth |
+| 403 | Authenticated but not authorized |
+| 404 | Resource not found |
+| 409 | Conflict (duplicate, stale version) |
+| 422 | Unprocessable entity (semantic validation) |
+| 429 | Rate limit exceeded |
+| 500 | Internal server error (no details in response) |
+
+## Pagination
+- Default: 20 items per page
+- Max: 100 items per page
+- Always include: `page`, `per_page`, `total`, `has_more`
+- Accept: `?page=1&per_page=20`
+
+## Idempotency
+- POST endpoints that create resources SHOULD support idempotency key.
+- Header: `Idempotency-Key: <uuid>`
+- If key seen before: return previous response (from cache), do not execute again.
+
+## API Contract Workflow
+1. Write contract in `project-docs/contracts/<feature>-api.yaml`
+2. Get user approval
+3. Generate types/schemas from contract
+4. Implement server
+5. Test against contract

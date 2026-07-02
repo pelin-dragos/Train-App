@@ -1,7 +1,35 @@
+---
+description: Reguli stricte de securitate — auth pe server-side, input validation, rate limiting, fără secrete în cod.
+alwaysApply: true
+---
+
 # Security Rules
 
-- Validate and sanitize every user-controlled input.
-- Never hardcode secrets; use environment variables or secure vaults.
-- Protect sensitive endpoints with authentication and authorization checks.
-- Do not log passwords, tokens, secrets, or personal sensitive data.
-- Enforce timeouts and resource limits for all long-running operations.
+## Authentication & Authorization
+- Authentication check on EVERY protected endpoint (server-side, not client-side).
+- Authorization check on EVERY resource access (user X can access resource Y).
+- Use middleware, not inline checks — consistent enforcement.
+- Never trust user IDs from request params without ownership verification.
+
+## Input Validation
+- Validate ALL input at the API boundary (request body, query params, path params).
+- Reject unknown fields (strict mode).
+- Sanitize strings: strip HTML, escape output, no raw user content in DB queries.
+- Use parameterized queries or ORM — NEVER string concatenation for SQL.
+
+## Secrets
+- NEVER hardcode: API keys, DB passwords, JWT secrets, tokens.
+- Use environment variables loaded from `.env` (gitignored) or secret manager.
+- If a secret leaks to git: rotate it immediately, purge from git history.
+
+## Rate Limiting
+- Apply rate limiting on: auth endpoints, public write endpoints, file upload.
+- Default: 100 req/min per user/IP for standard endpoints.
+- Auth endpoints: 10 req/min per IP (brute force protection).
+
+## Error Responses
+- 401: unauthenticated — "Authentication required"
+- 403: unauthorized — "Insufficient permissions"
+- 404: not found — do NOT reveal if resource exists or not (generic "Not found")
+- 429: rate limited — "Too many requests, try again later"
+- 500: internal error — no stack trace, no internal paths, no DB details

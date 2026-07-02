@@ -1,7 +1,32 @@
-# Core Principles
+---
+description: Principii fundamentale pentru dezvoltare condusă de AI — securitate, simplitate, explicit, user-first, delivery continuu.
+alwaysApply: true
+---
 
-- Security First: prioritize secure defaults in all implementation choices.
-- Fail Secure: on failure, do not expose sensitive data or unsafe behavior.
-- Explicit over implicit: avoid hidden magic and unclear behavior.
-- KISS and YAGNI: build only what is needed now, in the simplest robust form.
-- SRP: each module/file/function should have a single clear responsibility.
+# Core Principles — AI-Centric Development
+
+## 1. Security & Fail Secure
+- Default deny, not default allow.
+- On failure: log technical details **intern**, show safe message **extern**.
+- Never hardcode secrets, tokens, keys, passwords.
+- Input validation at EVERY service boundary (not just client-side).
+
+## 2. Explicit Over Implicit
+- No magic imports, no hidden side effects, no automatic DB writes without explicit calls.
+- Every function has ONE responsibility.
+- Every API endpoint documents its auth requirements.
+
+## 3. KISS & YAGNI
+- Build the simplest thing that works NOW.
+- Do not add abstractions "for later" — add them when the 3rd similar pattern emerges.
+- A vertical slice is better than a horizontal layer.
+
+## 4. User-First Delivery
+- Every feature must answer: "What does the user see/experience?"
+- Wireframe → Approve → Build → Test → Ship. Never skip the first two.
+- Handle ALL UI states: loading, empty, success, error, edge case.
+
+## 5. Continuity
+- After every ticket: update state files.
+- State files are the source of truth for multi-session context.
+- If you don't document it, it didn't happen.

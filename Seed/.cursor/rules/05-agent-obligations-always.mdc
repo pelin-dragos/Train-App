@@ -1,60 +1,52 @@
 ---
-description: Obligații obligatorii pentru agent (AI)—seed, UI/UX pe sistem/feature, documentare după implementare; nu sunt instrucțiuni pentru utilizatorul uman.
+description: Obligații permanente ale agentului AI — design-first, state docs, testare, delivery flow. Acestea sunt INSTRUCȚIUNI PENTRU AI, nu pentru utilizator.
 alwaysApply: true
 ---
 
-# Obligații agent (Cursor) — mereu active
+# Agent Obligations — Always Active
 
-**Public:** aceste cerințe se adresează **agentului AI** care lucrează în repo. Nu sunt un ghid procedural pentru utilizatorul uman; utilizatorul le invocă prin reguli proiect. **Agentul** le execută la fiecare sesiune relevantă.
+## A. Design-First Before Any Code
+Before writing ANY code in `app/`:
+1. **Read design docs** from `docs/design/` and `.cursor/rules/52-ui-ux-design.mdc`
+2. **Wireframe** the feature in chat (describe screens, states, flows)
+3. **Get explicit user approval** before coding
+4. Only then: open `app/` and implement
 
-**Înainte de cod pe feature/sistem nou:** **`11-spec-user-approval-gate.mdc`** — spec **detaliat** în `project-docs` + **prezentare în chat** + **aprobare explicită** a utilizatorului înainte de orice modificare în `app/**`; apoi **`14-pre-implementation-alignment.mdc`** — discuție + `ready` + note siguranță/regresie; apoi **`15-delivery-build-order.mdc`** (`BUILD_ORDER.md` + `FEATURES.md` + contracte).
+**Violation:** skipping design step for UI features = rewrite risk.
 
-## A. Conformitate `seed/` (proces — obligație pentru agent)
+## B. State File Discipline
+After EVERY ticket implementation (before marking it done):
 
-Fără a **modifica** `seed/` decât dacă utilizatorul cere explicit evoluția seed-ului, **agentul** aplică spiritul și porțile din:
+| File | Update rule |
+|------|-------------|
+| `docs/state/PROJECT_STATUS.md` | Update phase, summary, current focus |
+| `docs/state/NEXT_ACTIONS.md` | Mark current done, promote next |
+| `docs/state/CHANGELOG_WORKING.md` | Dated entry at TOP with Added/Changed/Fixed/Verified |
+| `docs/state/CURRENT_SESSION.md` | Update objective and blockers |
+| `docs/state/DECISION_LOG.md` | Only if decision changed |
+| `docs/state/KNOWN_ISSUES.md` | Only if new issues discovered |
 
-| Document seed | Ce face agentul |
-|---------------|-----------------|
-| `seed/docs/process/MASTER_LIFECYCLE.md` | Înainte de cod mare: **Stage 3 Ready Gate** (claritate, spec). După livrare: **Stage 5** verificare + **Stage 6** actualizare documentație stare |
-| `seed/docs/standards/DOCUMENTATION_STANDARD.md` | Documentația e obligatorie: spec/acceptare când e cazul; **Done Gate** cu dovezi și context pentru continuare fără chat |
-| `seed/docs/ai/CHAT_CLOSEOUT_PROMPT.md` | La închiderea unei sesii de implementare: actualizează `project-docs/state/*` conform acelui prompt (echivalent, căi în `project-docs/`) |
-| `seed/GOVERNANCE/DEFINITION_OF_READY.md` | Nu intra în implementare până nu e îndeplinit Ready Gate pentru felia curentă |
+## C. Testing Before Merge
+- Every feature MUST have tests (unit + integration).
+- If no tests: document test gap justification in the spec.
+- Run ALL existing tests before marking done (no regressions).
+- Test evidence must be visible in the delivery message.
 
-Dacă există conflict între convenția din seed (`docs/state/`) și acest proiect, **prevalează** `project-docs/state/` și structura agreată (`applications/`), păstrând **aceleași porți conceptuale** (ready/done).
+## D. One Slice At A Time
+- NEVER implement multiple features/tickets in parallel.
+- ONE slice → verify → document → close → next.
+- No speculative code "for later".
 
-## B. UI/UX per sistem și per feature (obligatoriu pentru agent)
+## E. Ask, Don't Guess
+- If acceptance criteria are ambiguous: ask.
+- If security impact is unclear: ask.
+- If data model assumptions are missing: ask.
+- If you lack context: stop and read state files first.
 
-Orice schimbare care afectează **interfață utilizator**, **texte user-facing**, **formulare**, **dashboard**, sau **contract HTTP perceput de operator/uman** (coduri, mesaje, shape răspuns):
-
-1. Identifică sistemul în `project-docs/applications/school/SYSTEMS.md` sau `fleet/SYSTEMS.md` (`SCH-*` / `FLT-*`).
-2. Citește **maparea feature → ecrane/suprafețe** (primul val):  
-   - `project-docs/applications/school/specs/PRIM-VAL-FEATURE-UI-MAP.md`  
-   - `project-docs/applications/fleet/specs/PRIM-VAL-FEATURE-UI-MAP.md`
-3. Citește **UX Brief**-ul sistemului:  
-   - `project-docs/applications/school/ux/SCH-XX-ux-brief.md` / `fleet/ux/FLT-XX-ux-brief.md`
-4. Citește `project-docs/applications/UX_WORKFLOW.md`.
-5. Aplică detaliile din `.cursor/rules/52-ui-ux-product.mdc` (stări, ro-RO pentru școală, fără exponare detalii tehnice ne-tehniciilor, API predictibil).
-
-**Înainte de implementare pe o feature:** dacă lipsește **felie UX** (ecrane, stări, copy) în spec, **agentul** nu improvizează tacit: propune sau completează în `project-docs/applications/<app>/specs/` (sau actualizează maparea), apoi implementează.
-
-## C. Documentare după fiecare felie implementată (obligatoriu pentru agent)
-
-După ce o felie e **verificabilă local** (teste rulate sau verificare explicită conform task):
-
-| Artefact | Acțiune agent |
-|----------|----------------|
-| `project-docs/state/CHANGELOG_WORKING.md` | Înregistrează ce s-a implementat, paths cheie (`app/...`) |
-| `project-docs/state/NEXT_ACTIONS.md` | Actualizează următorul pas ordonat |
-| `project-docs/state/PROJECT_STATUS.md` | Dacă s-a schimbat faza/milestone-ul vizibil |
-| `project-docs/state/CURRENT_SESSION.md` | La final de sesie lucrătoare |
-| `project-docs/state/DECISION_LOG.md` / `project-docs/DECISIONS/` | Dacă s-a schimbat o decizie sau arhitectură |
-
-Dacă implementarea **a deviat** de la `PRIM-VAL-FEATURE-UI-MAP.md` sau UX Brief, **agentul** actualizează documentația **înainte** de a considera felia închisă.
-
-## D. Limite repo (reminder pentru agent)
-
-- Cod produs: **`app/`** | Documentație produs: **`project-docs/`** | **`seed/`** read-only pentru produs.
-
-## E. Relație cu alte reguli
-
-Regulile din `.cursor/rules/*.mdc` (securitate, arhitectură, teste, etc.) **rămân** în vigoare. **`14-pre-implementation-alignment.mdc`** și **`15-delivery-build-order.mdc`** intră **înainte** de Stage 4 (cod) pentru scope nou. Această regulă le **cuplează** cu obligațiile procedurale din seed și cu **UI/UX + documentare** pentru **agent**, nu pentru utilizator.
+## F. Delivery Manifesto
+Every iteration delivery must contain:
+1. Short execution summary (what was done)
+2. Concrete file changes (paths)
+3. Test evidence (what passed)
+4. Risk notes (if any)
+5. State file updates (what was changed)

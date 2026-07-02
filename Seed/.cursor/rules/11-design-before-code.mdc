@@ -1,0 +1,47 @@
+---
+description: Design-first gate — wireframe sau mock-up text în chat, aprobare utilizator, APOI cod. Obligatoriu pentru orice UI/user-facing change.
+alwaysApply: true
+---
+
+# Design-First Gate (Before ANY Code)
+
+**Scope:** EVERY feature that has a user-facing component (UI, API response shape, user messages, forms, dashboards).
+
+## The Design-First Protocol
+
+### Step 1: Design Brief (in chat)
+Before opening `app/`, present in chat:
+```
+Feature: [name]
+Screens: [list of screens]
+User flow: [step by step]
+States per screen:
+  - Loading: [what user sees]
+  - Empty: [what user sees]
+  - Success: [what user sees]
+  - Error: [what user sees]
+  - Edge case: [what user sees]
+Navigation: [how user gets there and leaves]
+```
+
+### Step 2: Get Approval
+- User must say "ok", "approve", "go ahead", "implement" or equivalent.
+- Ambiguous response → ask "Confirm that I can start coding?"
+- NO approval → stop.
+
+### Step 3: Document Design
+Before coding, save the approved design to:
+- `project-docs/features/<FEAT-ID>/DESIGN.md`
+
+### Step 4: Implement
+Only now write code in `app/`.
+
+## Priority of UX References
+1. `docs/design/UI_UX_PRINCIPLES.md` — core UX rules
+2. `docs/design/DESIGN_SYSTEM.md` — tokens, components
+3. `docs/design/COMPONENT_STATES.md` — state rules
+4. `docs/design/NAVIGATION_AND_FLOWS.md` — navigation patterns
+
+## Exception
+- Bug fixes with no UI change → skip Steps 1-3, go to Step 4.
+- User explicitly says "no design, just code" → skip but document in `CHANGELOG_WORKING.md` with a note.

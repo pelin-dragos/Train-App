@@ -1,7 +1,41 @@
-# Git Workflow Rules
+---
+description: Workflow Git — Conventional Commits, branch naming, PRs. Fără commit-uri direct pe main.
+alwaysApply: true
+---
 
-- Use focused feature branches with one logical change per PR.
-- Write clear commit messages using `[module] short description`.
-- Keep PRs small and reviewable.
-- Block merges on lint/test/security gate failures.
-- Never commit `.env`, credentials, or generated secrets.
+# Git Workflow
+
+## Branch Naming
+```
+feat/<feature-name>       # New feature
+fix/<bug-description>     # Bug fix
+refactor/<what>           # Refactoring
+docs/<what>               # Documentation
+test/<what>               # Testing changes
+chore/<what>              # Maintenance
+```
+
+## Commit Messages (Conventional Commits)
+```
+feat: add train search by route
+fix: resolve date picker crash on iOS
+refactor: extract TrainCard component
+docs: add API documentation for search endpoint
+test: add unit tests for TrainService
+chore: update dependencies
+```
+
+## Workflow
+```bash
+git checkout -b feat/search-by-date
+git add <files>
+git commit -m "feat: add date filter to train search"
+git push -u origin HEAD
+```
+
+## Rules
+- Never commit directly to `main` (except urgent hotfix)
+- One commit = one logical change
+- Keep PRs small (< 200 lines changed)
+- Squash merge to main
+- Always pull latest main before starting new branch

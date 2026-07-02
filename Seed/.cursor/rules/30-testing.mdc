@@ -1,7 +1,60 @@
+---
+description: Reguli de testare — ce, cum și când testăm. Fiecare feature nou = unit + integration. Fără excepții fără justificare.
+alwaysApply: true
+---
+
 # Testing Rules
 
-- Critical business logic must include unit tests.
-- Main user flows must include integration tests.
-- Add edge-case tests for parsing, validation, and authorization boundaries.
-- Keep tests deterministic and isolated from external services when possible.
-- Do not merge if required test suites fail.
+## Mandatory Test Levels Per Change
+
+| Change type | Unit tests | Integration tests | E2E | Security tests |
+|-------------|:----------:|:-----------------:|:---:|:--------------:|
+| New feature | ✅ ALL new logic | ✅ Affected flows | 🟡 Critical path | 🟡 Auth boundary |
+| Bug fix | ✅ Regression | ✅ Impacted layer | ❌ | ❌ |
+| Refactor | ✅ Same coverage | ✅ Same coverage | ❌ | ❌ |
+| Security fix | ✅ Boundary tests | ✅ Auth flow | ❌ | ✅ Exploit attempt |
+| Hotfix | 🟡 ASAP post-fix | 🟡 ASAP post-fix | ❌ | ❌ |
+
+✅ = required | 🟡 = recommended | ❌ = skip
+
+## Per-Stack Tooling
+
+| Stack | Unit | Integration | E2E | Coverage |
+|-------|------|-------------|-----|----------|
+| Python/FastAPI | pytest | pytest + httpx + test DB | playwright | pytest-cov ≥ 70% |
+| Node/Express | jest/vitest | supertest + test DB | playwright | c8/v8 ≥ 70% |
+| React/Next.js | vitest + testing-library | msw + vitest | playwright | istanbul ≥ 70% |
+| Flutter | flutter_test | integration_test | integration_test | ≥ 70% |
+| React Native | jest + testing-library | detox | detox | ≥ 60% |
+
+## Test File Organization
+```
+tests/
+  unit/       # Mirror src/ structure: tests/unit/api/, tests/unit/domain/
+  integration/ # Full module tests with DB
+  e2e/         # Critical user journeys
+```
+
+Name: `test_<module>.py` or `<module>.test.ts`
+
+## Given/When/Then Pattern
+```python
+# Given — setup
+user = await create_user()
+
+# When — action
+response = await client.post("/api/login", json={"email": user.email, "password": "correct"})
+
+# Then — assert
+assert response.status_code == 200
+assert "token" in response.json()
+```
+
+## Coverage Target
+- Minimum: 70% overall (from `docs/planning/PROJECT_PROFILE.yaml`)
+- Critical paths: 90%+ (auth, payment, data export)
+- No coverage drop on existing code when adding new code
+
+## Reporting
+- Each delivery must include: `Tests: N passed, 0 failed, XX% coverage`
+- If coverage target not met: document gap in the delivery message.
